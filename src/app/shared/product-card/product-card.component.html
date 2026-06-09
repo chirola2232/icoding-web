@@ -1,0 +1,40 @@
+<article class="product-card" [attr.id]="product.id">
+  <div class="product-visual">
+    <img
+      [src]="product.image"
+      [alt]="product.imageAlt"
+      width="1440"
+      height="960"
+      loading="lazy"
+    />
+  </div>
+
+  <div class="product-content">
+    <span class="eyebrow">{{ product.eyebrow }}</span>
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.description }}</p>
+
+    <div class="product-columns">
+      <div>
+        <strong>Caracteristicas</strong>
+        <ul>
+          @for (feature of product.features; track feature) {
+            <li><svg lucideCircleCheck aria-hidden="true"></svg>{{ feature }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <strong>Aplicaciones</strong>
+        <ul>
+          @for (application of product.applications; track application) {
+            <li><svg lucideCircleCheck aria-hidden="true"></svg>{{ application }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <a class="button button-secondary" href="#contacto">
+      Consultar por este equipo
+    </a>
+  </div>
+</article>

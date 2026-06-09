@@ -1,0 +1,7 @@
+<div class="section-title" [class.center]="align === 'center'" [class.dark]="theme === 'dark'">
+  <span>{{ eyebrow }}</span>
+  <h2>{{ title }}</h2>
+  @if (description) {
+    <p>{{ description }}</p>
+  }
+</div>

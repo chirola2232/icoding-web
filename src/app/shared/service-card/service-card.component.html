@@ -1,0 +1,31 @@
+<article class="service-card">
+  <span class="service-icon" aria-hidden="true">
+    @switch (service.icon) {
+      @case ('handshake') {
+        <svg lucideHandshake></svg>
+      }
+      @case ('wrench') {
+        <svg lucideWrench></svg>
+      }
+      @case ('package') {
+        <svg lucidePackageCheck></svg>
+      }
+      @case ('import') {
+        <svg lucideImport></svg>
+      }
+      @case ('settings') {
+        <svg lucideSettings></svg>
+      }
+      @default {
+        <svg lucidePrinter></svg>
+      }
+    }
+  </span>
+  <h3>{{ service.title }}</h3>
+  <p>{{ service.description }}</p>
+  <div class="chips" aria-label="Aspectos destacados">
+    @for (highlight of service.highlights; track highlight) {
+      <span>{{ highlight }}</span>
+    }
+  </div>
+</article>

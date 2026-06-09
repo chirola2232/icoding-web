@@ -1,0 +1,43 @@
+<form class="contact-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field">
+    <label for="name">Nombre</label>
+    <input id="name" type="text" formControlName="name" autocomplete="name" [class.invalid]="isInvalid('name')" />
+    <small class="field-message" [class.visible]="isInvalid('name')" aria-live="polite">
+      {{ isInvalid('name') ? 'Ingresá tu nombre.' : '' }}
+    </small>
+  </div>
+
+  <div class="field">
+    <label for="company">Empresa</label>
+    <input id="company" type="text" formControlName="company" autocomplete="organization" [class.invalid]="isInvalid('company')" />
+    <small class="field-message" [class.visible]="isInvalid('company')" aria-live="polite">
+      {{ isInvalid('company') ? 'Indicá la empresa.' : '' }}
+    </small>
+  </div>
+
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" autocomplete="email" [class.invalid]="isInvalid('email')" />
+    <small class="field-message" [class.visible]="isInvalid('email')" aria-live="polite">
+      {{ isInvalid('email') ? 'Ingresá un email válido.' : '' }}
+    </small>
+  </div>
+
+  <div class="field">
+    <label for="phone">Teléfono</label>
+    <input id="phone" type="tel" formControlName="phone" autocomplete="tel" [class.invalid]="isInvalid('phone')" />
+    <small class="field-message" [class.visible]="isInvalid('phone')" aria-live="polite">
+      {{ isInvalid('phone') ? 'Ingresá un teléfono de contacto.' : '' }}
+    </small>
+  </div>
+
+  <div class="field field-full">
+    <label for="message">Mensaje</label>
+    <textarea id="message" rows="5" formControlName="message" [class.invalid]="isInvalid('message')"></textarea>
+    <small class="field-message" [class.visible]="isInvalid('message')" aria-live="polite">
+      {{ isInvalid('message') ? 'Contanos brevemente qué necesitás.' : '' }}
+    </small>
+  </div>
+
+  <button class="button button-primary field-full" type="submit">Enviar consulta</button>
+</form>

@@ -1,0 +1,58 @@
+<header class="site-header">
+  <a class="brand" href="#inicio" aria-label="Industrial Coding inicio">
+    <app-brand-mark />
+    <span>
+      <strong>Industrial Coding</strong>
+      <small>Distribuidor Oficial Zenjet Coding</small>
+    </span>
+  </a>
+
+  <nav
+    class="site-nav"
+    [class.is-open]="menuOpen()"
+    aria-label="Navegacion principal"
+    id="primary-navigation"
+  >
+    @for (item of navigationItems; track item.href) {
+      <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
+    }
+  </nav>
+
+  <div class="header-actions">
+    <button
+      class="theme-toggle"
+      type="button"
+      (click)="themeService.toggle()"
+      [attr.aria-label]="themeService.theme() === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'"
+      [attr.title]="themeService.theme() === 'dark' ? 'Modo claro' : 'Modo oscuro'"
+    >
+      @if (themeService.theme() === 'dark') {
+        <svg lucideSun></svg>
+      } @else {
+        <svg lucideMoon></svg>
+      }
+    </button>
+
+    <a class="header-cta" href="#contacto">
+      <span class="cta-full">Solicitar asesoramiento</span>
+      <span class="cta-short">Contacto</span>
+      <svg class="cta-icon" lucideMessageCircle aria-hidden="true"></svg>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-navigation"
+      [attr.aria-label]="menuOpen() ? 'Cerrar menu' : 'Abrir menu'"
+      [attr.title]="menuOpen() ? 'Cerrar menu' : 'Abrir menu'"
+    >
+      @if (menuOpen()) {
+        <svg lucideX aria-hidden="true"></svg>
+      } @else {
+        <svg lucideMenu aria-hidden="true"></svg>
+      }
+    </button>
+  </div>
+</header>

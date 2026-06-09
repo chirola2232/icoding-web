@@ -1,0 +1,228 @@
+<main>
+  <app-hero />
+  <app-coding-demo />
+
+  <section class="section trust-section" aria-labelledby="confianza-title">
+    <div class="container">
+      <app-section-title
+        eyebrow="Confianza industrial"
+        title="Tecnologia y soporte para codificar sin frenar la produccion"
+        description="Industrial Coding provee soluciones para empresas de todos los tamanos, combinando equipamiento, insumos y servicio tecnico especializado."
+      />
+
+      <div class="stats-grid" id="confianza-title">
+        <app-stat-card value="+15" label="anos de experiencia" detail="Trayectoria en tecnologias y servicios de codificacion industrial." icon="badge" />
+        <app-stat-card value="360°" label="solucion integral" detail="Venta, alquiler, repuestos, importacion y mantenimiento." icon="handshake" />
+        <app-stat-card value="TIJ" label="tecnologia Zenjet" detail="Alta resolucion, bajo mantenimiento y operacion limpia." icon="factory" />
+        <app-stat-card value="AR" label="soporte local" detail="Atencion tecnica y comercial desde Pilar, Buenos Aires." icon="map" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-band" aria-labelledby="quienes-somos">
+    <div class="container about-grid">
+      <div>
+        <app-section-title
+          eyebrow="Quienes somos"
+          title="Especialistas en codificacion industrial"
+          description="Industrial Coding es un proveedor de tecnologias y servicios de codificacion industrial con mas de 15 anos de experiencia en el rubro."
+          theme="dark"
+        />
+      </div>
+      <div class="about-copy" id="quienes-somos">
+        <p>
+          Acompanamos a plantas productivas en la seleccion, implementacion y mantenimiento de
+          codificadores para fechas, lotes, codigos y trazabilidad, con soluciones adaptadas a
+          lineas de baja, media y alta exigencia.
+        </p>
+        <p>
+          Como Distribuidor Oficial Zenjet Coding, priorizamos equipos robustos, integracion simple
+          y soporte posventa para sostener la continuidad operativa.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="equipos" aria-labelledby="equipos-title">
+    <div class="container">
+      <app-section-title
+        eyebrow="Equipos Zenjet"
+        title="Codificadores preparados para distintos entornos de produccion"
+        description="Una linea de soluciones TIJ para embalaje primario, secundario, marcado manual, ambientes complejos y sistemas multicabezal."
+      />
+
+      <div class="products-grid" id="equipos-title">
+        @for (product of products; track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section videos-section" id="videos" aria-labelledby="videos-title">
+    <div class="container">
+      <app-section-title
+        eyebrow="Equipos en movimiento"
+        title="Conoce el codificador Zenjet desde todos sus angulos"
+        description="Animaciones originales de producto para observar el formato compacto, los acabados y la disposicion exterior del equipo."
+        align="center"
+      />
+
+      <div class="videos-grid" id="videos-title">
+        @for (video of videos; track video.src) {
+          <app-video-card [video]="video" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section services-section" id="servicios" aria-labelledby="servicios-title">
+    <div class="container">
+      <app-section-title
+        eyebrow="Servicios"
+        title="Todo lo necesario para operar, sostener y escalar la codificacion"
+        description="Brindamos el servicio que mejor se adapte a cada empresa, desde la incorporacion de equipos hasta contratos preventivos."
+        align="center"
+      />
+
+      <div class="services-grid" id="servicios-title">
+        @for (service of services; track service.title) {
+          <app-service-card [service]="service" />
+        }
+      </div>
+
+      <div class="consumables-feature">
+        <img
+          src="assets/media/consumables.jpg"
+          alt="Cartucho y tintas industriales para codificacion"
+          width="1440"
+          height="960"
+          loading="lazy"
+        />
+        <div>
+          <span>Insumos y repuestos</span>
+          <h3>Consumibles preparados para sostener la continuidad de linea</h3>
+          <p>
+            Provision de tintas, cartuchos y repuestos multimarca con asesoramiento para cada
+            sustrato, equipo y condicion de produccion.
+          </p>
+          <a class="button button-secondary" href="#contacto">Consultar disponibilidad</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section application-section" aria-labelledby="aplicaciones-title">
+    <div class="container application-grid">
+      <div>
+        <app-section-title
+          eyebrow="Industrias y aplicaciones"
+          title="Marcado confiable sobre multiples materiales y formatos"
+          description="Los codificadores Zenjet se integran en sistemas de envasado, cintas de transporte y lineas con impresion lateral o superior."
+        />
+        <div class="industry-list" id="aplicaciones-title">
+          @for (industry of industries; track industry) {
+            <span>{{ industry }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="application-panel">
+        <img
+          src="assets/media/production-line.jpg"
+          alt="Linea industrial automatizada con sistemas de codificacion"
+          width="1440"
+          height="960"
+          loading="lazy"
+        />
+        <strong>Aplicaciones habituales</strong>
+        <ul>
+          <li><svg lucideCircleCheck aria-hidden="true"></svg>Fechas de vencimiento, lotes y codigos internos.</li>
+          <li><svg lucideCircleCheck aria-hidden="true"></svg>Codigos de barras, codigos 2D, logos y textos variables.</li>
+          <li><svg lucideCircleCheck aria-hidden="true"></svg>Marcado en superficies absorbentes, semiabsorbentes y no absorbentes.</li>
+          <li><svg lucideCircleCheck aria-hidden="true"></svg>Integracion en embalaje primario, secundario y envasadoras multipista.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section technology-section" id="tecnologia" aria-labelledby="tecnologia-title">
+    <div class="container technology-grid">
+      <div class="technology-card">
+        <span>TIJ / Zenjet</span>
+        <h2 id="tecnologia-title">Ventajas de una tecnologia limpia, precisa y facil de mantener</h2>
+        <p>
+          La tecnologia de cartucho permite imprimir con calidad grafica sin matriz de puntos,
+          reduciendo tareas de mantenimiento y simplificando la operacion diaria.
+        </p>
+      </div>
+
+      <div class="advantages-grid">
+        @for (advantage of advantages; track advantage.label) {
+          <article>
+            <span aria-hidden="true">
+              @switch (advantage.icon) {
+                @case ('droplet') {
+                  <svg lucideDropletOff></svg>
+                }
+                @case ('gauge') {
+                  <svg lucideGauge></svg>
+                }
+                @case ('scan') {
+                  <svg lucideScanBarcode></svg>
+                }
+                @case ('wifi') {
+                  <svg lucideWifi></svg>
+                }
+                @case ('plug') {
+                  <svg lucidePlugZap></svg>
+                }
+                @default {
+                  <svg lucideShieldCheck></svg>
+                }
+              }
+            </span>
+            <strong>{{ advantage.label }}</strong>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contacto" aria-labelledby="contacto-title">
+    <div class="container contact-grid">
+      <div>
+        <app-section-title
+          eyebrow="Contacto"
+          title="Solicita asesoramiento tecnico-comercial"
+          description="Contanos que linea, producto o necesidad tenes y te ayudamos a definir el equipo, servicio o modalidad mas conveniente."
+        />
+
+        <div class="quick-contact" id="contacto-title">
+          <a [href]="'mailto:' + contact.email">
+            <svg lucideMail aria-hidden="true"></svg>
+            <span>Email</span>
+            <strong>{{ contact.email }}</strong>
+          </a>
+          <a [href]="'tel:' + contact.phone">
+            <svg lucidePhoneCall aria-hidden="true"></svg>
+            <span>Telefono</span>
+            <strong>{{ contact.phone }}</strong>
+          </a>
+          <div>
+            <svg lucideMapPin aria-hidden="true"></svg>
+            <span>Direccion</span>
+            <strong>{{ contact.address }}</strong>
+          </div>
+          <div class="todo-contact">
+            <svg lucideMessageCircle aria-hidden="true"></svg>
+            <span>WhatsApp</span>
+            <strong>TODO: configurar numero comercial confirmado</strong>
+          </div>
+        </div>
+      </div>
+
+      <app-contact-form />
+    </div>
+  </section>
+</main>

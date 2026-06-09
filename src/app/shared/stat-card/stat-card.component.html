@@ -1,0 +1,23 @@
+<article class="stat-card">
+  <span class="stat-icon" aria-hidden="true">
+    @switch (icon) {
+      @case ('factory') {
+        <svg lucideFactory></svg>
+      }
+      @case ('handshake') {
+        <svg lucideHandshake></svg>
+      }
+      @case ('map') {
+        <svg lucideMapPinned></svg>
+      }
+      @default {
+        <svg lucideBadgeCheck></svg>
+      }
+    }
+  </span>
+  <strong>{{ value }}</strong>
+  <span>{{ label }}</span>
+  @if (detail) {
+    <p>{{ detail }}</p>
+  }
+</article>

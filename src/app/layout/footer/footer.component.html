@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="footer-brand" href="#inicio" aria-label="Industrial Coding inicio">
+        <app-brand-mark />
+        <span>
+          <strong>Industrial Coding</strong>
+          <small>Distribuidor Oficial Zenjet Coding</small>
+        </span>
+      </a>
+      <p>
+        Tecnologias y servicios de codificacion industrial para lineas de produccion,
+        con mas de 15 anos de experiencia.
+      </p>
+    </div>
+
+    <address>
+      <strong>Contacto</strong>
+      <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      <a [href]="'tel:' + contact.phone">{{ contact.phone }}</a>
+      <span>{{ contact.address }}</span>
+    </address>
+
+    <div class="footer-links">
+      <strong>Soluciones</strong>
+      <a href="#equipos">Equipos Zenjet</a>
+      <a href="#videos">Videos de producto</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#tecnologia">Tecnologia TIJ</a>
+      <a href="#contacto">Asesoramiento</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom container">
+    <span>© 2026 Industrial Coding. Todos los derechos reservados.</span>
+    <span>Pilar, Buenos Aires, Argentina</span>
+  </div>
+</footer>

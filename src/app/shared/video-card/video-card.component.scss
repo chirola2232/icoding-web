@@ -1,0 +1,39 @@
+.video-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-primary) 38%, transparent);
+  box-shadow: var(--shadow-lift);
+}
+
+video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--color-border);
+  background: #08080c;
+  object-fit: contain;
+}
+
+div {
+  padding: var(--space-5);
+}
+
+h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-ink);
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0;
+  color: var(--color-muted);
+}

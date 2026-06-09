@@ -1,0 +1,45 @@
+:host {
+  display: inline-grid;
+  flex: 0 0 auto;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 36%, var(--color-border));
+  border-radius: 14px;
+  color: var(--color-primary);
+  background:
+    radial-gradient(circle at 52% 52%, color-mix(in srgb, var(--color-primary) 34%, transparent), transparent 62%),
+    var(--color-card);
+  box-shadow: var(--shadow-soft);
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+svg {
+  width: 40px;
+  height: 44px;
+  overflow: visible;
+}
+
+.drop {
+  fill: currentColor;
+}
+
+.inner-swoop {
+  fill: var(--color-card);
+}
+
+.letter-i {
+  fill: var(--color-card);
+}
+
+.letter-c {
+  fill: none;
+  stroke: var(--color-card);
+  stroke-linecap: round;
+  stroke-width: 5.5;
+}

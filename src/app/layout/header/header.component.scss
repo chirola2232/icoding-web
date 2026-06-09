@@ -1,0 +1,225 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: 76px;
+  padding: var(--space-3) max(var(--space-5), calc((100vw - var(--container)) / 2));
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-header);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-ink);
+  text-decoration: none;
+
+  span {
+    display: grid;
+    gap: 2px;
+  }
+
+  strong {
+    font-size: 0.98rem;
+    letter-spacing: 0;
+  }
+
+  small {
+    color: var(--color-muted);
+    font-size: 0.78rem;
+  }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  padding: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-raised);
+
+  a {
+    white-space: nowrap;
+    padding: 0.65rem 0.9rem;
+    border-radius: 999px;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 180ms ease, background 180ms ease;
+  }
+
+  a:hover,
+  a:focus-visible {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+}
+
+.header-cta {
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-primary);
+  background: var(--color-card);
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2.2;
+  }
+}
+
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-ink);
+  background: var(--color-card);
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible,
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-primary) 42%, transparent);
+  background: var(--color-primary-soft);
+}
+
+.cta-short {
+  display: none;
+}
+
+.cta-icon {
+  display: none;
+  width: 19px;
+  height: 19px;
+}
+
+@media (max-width: 980px) {
+  .site-header {
+    flex-wrap: nowrap;
+    min-height: 72px;
+    padding-inline: var(--space-4);
+  }
+
+  .site-nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: var(--space-4);
+    display: grid;
+    width: min(320px, calc(100vw - 2rem));
+    max-height: min(430px, calc(100svh - 96px));
+    overflow-y: auto;
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lift);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+
+    a {
+      padding: 0.78rem 0.9rem;
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  .site-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    gap: var(--space-2);
+    padding: 0.6rem 0.75rem;
+  }
+
+  .brand small {
+    display: none;
+  }
+
+  .header-cta {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .cta-full,
+  .cta-short {
+    display: none;
+  }
+
+  .cta-icon {
+    display: block;
+  }
+
+  .site-nav {
+    right: 0.75rem;
+  }
+
+  .header-actions {
+    gap: 0.35rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .brand {
+    gap: var(--space-2);
+  }
+
+  .brand > span {
+    display: none;
+  }
+
+  .theme-toggle,
+  .menu-toggle,
+  .header-cta {
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+  }
+}
